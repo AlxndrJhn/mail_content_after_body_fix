@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+  - SPDX-FileCopyrightText: 2026 Alex
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>mail_content_after_body_fix</id>
+	<name>Mail Content After Body Fix</name>
+	<summary>Show emails in full whose HTML ends too early</summary>
+	<description><![CDATA[Some senders, for example Meetup, close the HTML document early and put the real content after it. Mail does not show that content. This app does.
+
+Requires the Mail app. This is an unofficial add-on. It is not made or supported by the developers of Mail.]]></description>
+	<version>0.1.0</version>
+	<licence>agpl</licence>
+	<author>Alex</author>
+	<namespace>MailContentAfterBodyFix</namespace>
+	<category>organization</category>
+	<website>https://github.com/AlxndrJhn/mail_content_after_body_fix</website>
+	<bugs>https://github.com/AlxndrJhn/mail_content_after_body_fix/issues</bugs>
+	<dependencies>
+		<nextcloud min-version="32" max-version="35"/>
+	</dependencies>
+</info>
