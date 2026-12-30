@@ -11,7 +11,7 @@
 	<description><![CDATA[Some senders, for example Meetup, close the HTML document early and put the real content after it. Mail does not show that content. This app does.
 
 Requires the Mail app. This is an unofficial add-on. It is not made or supported by the developers of Mail.]]></description>
-	<version>0.1.0</version>
+	<version>0.1.1</version>
 	<licence>agpl</licence>
 	<author>Alex</author>
 	<namespace>MailContentAfterBodyFix</namespace>
