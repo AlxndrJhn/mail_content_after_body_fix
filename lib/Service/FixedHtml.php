@@ -19,7 +19,7 @@ class FixedHtml extends Html {
 
 	public function sanitizeHtmlMailBody(...$args): string {
 		if (is_string($args[self::MAIL_BODY] ?? null)) {
-			$args[self::MAIL_BODY] = TrailingContent::moveIntoBody($args[self::MAIL_BODY]);
+			$args[self::MAIL_BODY] = ContentOutsideBody::moveIntoBody($args[self::MAIL_BODY]);
 		}
 		return parent::sanitizeHtmlMailBody(...$args);
 	}

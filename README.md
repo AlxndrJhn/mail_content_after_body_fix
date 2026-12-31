@@ -4,7 +4,12 @@
 -->
 # Mail Content After Body Fix
 
-An unofficial add-on for the [Nextcloud Mail](https://github.com/nextcloud/mail) app. Some senders, for example Meetup, close the HTML document early and put the real content after `</body></html>`. Mail does not show that content. With this app you see the whole email.
+An unofficial add-on for the [Nextcloud Mail](https://github.com/nextcloud/mail) app. Mail only shows what is between `<body>` and `</body>`, but some emails have content outside of it:
+
+- Some senders, for example Meetup, close the HTML document early and put the real content after it.
+- Some companies' mail servers append a warning as a second document. Mail then shows only the warning.
+
+With this app you see the whole email.
 
 | Without this app | With this app |
 | --- | --- |
@@ -41,7 +46,7 @@ Instead you can run `occ app:remove mail_content_after_body_fix`. Mail then beha
 
 ## How it works
 
-The app replaces Mail's `Html` service with [a subclass](lib/Service/FixedHtml.php). It moves the content after `</body></html>` back into the body before Mail removes unsafe HTML. Mail's own cleaning therefore still covers all of the content.
+The app replaces Mail's `Html` service with [a subclass](lib/Service/FixedHtml.php). It moves content from before and after the body into it before Mail removes unsafe HTML. Emails without such content are not changed. Mail's own cleaning therefore still covers all of the content.
 
 ## Development
 
@@ -50,4 +55,4 @@ npm test          # unit tests, no dependencies needed
 npm run package   # creates build/mail_content_after_body_fix.tar.gz
 ```
 
-After each new version of Mail, open an email with content after `</body></html>`.
+After each new version of Mail, open an email with content after `</body></html>` and one with content before `<html>`.
